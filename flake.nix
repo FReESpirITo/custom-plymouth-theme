@@ -1,5 +1,5 @@
 {
-  description = "Mac-style NixOS Plymouth Theme";
+  description = "nyancat NixOS Plymouth Theme";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs";
@@ -14,20 +14,7 @@
     in {
       packages = {
         default = pkgs.callPackage ./package.nix {};
-        mac-style-plymouth = pkgs.callPackage ./package.nix {};
+        nyancat-plymouth = pkgs.callPackage ./package.nix {};
       };
-
-      devShells.default = pkgs.mkShell {
-        name = "plymouth-test";
-        packages = with pkgs; [
-          plymouth
-          (pkgs.writeShellScriptBin "show" (builtins.readFile ./show-splash.sh))
-        ];
-      };
-    })
-    // {
-      overlays.default = final: prev: {
-        mac-style-plymouth = final.callPackage ./package.nix {};
-      };
-    };
+    });
 }

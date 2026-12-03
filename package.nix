@@ -1,13 +1,17 @@
-{stdenvNoCC}:
+{ stdenvNoCC }:
 stdenvNoCC.mkDerivation {
-  pname = "mac-style";
+  pname = "plymouth-theme-nyancat";
   version = "0.1.0";
   src = ./src;
 
+  dontBuild = true;
+
   installPhase = ''
-    mkdir -p $out/share/plymouth/themes/mac-style
-    cp -r mac-style $out/share/plymouth/themes/
-    chmod +x $out/share/plymouth/themes/mac-style/mac-style.plymouth
-    substituteInPlace $out/share/plymouth/themes/mac-style/mac-style.plymouth --replace '@IMAGES@' "$out/share/plymouth/themes/mac-style/images/"
+    runHook preInstall
+    themeDir=$out/share/plymouth/themes/nyancat
+    mkdir -p $themeDir
+    cp nyancat/*.png nyancat/nyancat.plymouth nyancat/nyancat.script $themeDir/
+    substituteInPlace $themeDir/nyancat.plymouth --replace-fail '@out@' "$out"
+    runHook postInstall
   '';
 }
