@@ -4,6 +4,7 @@ mode          = "contain";    # "contain" | "cover" | "center"
 size_fraction = 0.5;          # só vale para mode = "center"
 bg_r = 0.0;  bg_g = 0.2;  bg_b = 0.4;
 max_frames    = 1000;         # limite de segurança na busca de frames
+max_pixels    = 375000;       # limita a área do sprite (0 = sem limite). Ex.: 1500000
 # =========================================================
 
 Window.SetBackgroundTopColor(bg_r, bg_g, bg_b);
@@ -27,6 +28,13 @@ if (first != NULL) {
         scale = Math.Max(1, Math.Int(Math.Min(sw * size_fraction / fw,
                                               sh * size_fraction / fh)));
 
+    # Sprites grandes são caros de redesenhar (renderização por software):
+    # se passar de max_pixels, reduz a escala mantendo a proporção.
+    if (max_pixels > 0) {
+        area = fw * scale * fh * scale;
+        if (area > max_pixels) scale = scale * Math.Sqrt(max_pixels / area);
+    }
+
     scaled_w = Math.Int(fw * scale);
     scaled_h = Math.Int(fh * scale);
 
@@ -47,17 +55,29 @@ if (first != NULL) {
     anim.SetZ(1);
 }
 
-global.cur = 1;
-global.acc = 0;
+# --- Animação com ritmo baseado em tempo real ---
+# O Plymouth chama refresh_callback ~50x/s, mas se desenhar um frame demora
+# (sprite grande, renderização por software), os ticks atrasam e contar ticks
+# deixa a animação lenta. Por isso a posição (pos, em frames) avança por tick
+# e é ressincronizada com o relógio real sempre que o plymouthd informa o tempo.
+tick_rate = 50;
+global.pos = 0;
+global.shown = 0;
+
+fun progress_callback(time, progress) {
+    real = time * fps;
+    if (real > global.pos) global.pos = real;   # só ressincroniza para frente
+}
+Plymouth.SetBootProgressFunction(progress_callback);
 
 fun refresh_callback() {
     if (frame_count < 2) return;
-    # refresh roda a ~50Hz; o acumulador dá um fps preciso mesmo não sendo divisor de 50
-    global.acc = global.acc + Math.Min(fps, 50);
-    if (global.acc >= 50) {
-        global.acc = global.acc - 50;
-        global.cur = global.cur % frame_count + 1;
-        anim.SetImage(frames[global.cur]);
+    global.pos = global.pos + fps / tick_rate;
+
+    idx = Math.Int(global.pos) % frame_count + 1;
+    if (idx != global.shown) {
+        global.shown = idx;
+        anim.SetImage(frames[idx]);
     }
 }
 Plymouth.SetRefreshFunction(refresh_callback);
