@@ -109,7 +109,8 @@ Basta ir no arquivo flake.nix e substituir o url do input custom-plymouth-theme 
 }
 ```
 
-Mantenha a configuração do plymouth como no teste.
+Mantenha a configuração do plymouth como no teste.  
+
 `/etc/nixos/configuration.nix`
 ```nix
 { pkgs, inputs, ... }:
