@@ -46,7 +46,7 @@ bg_r = 0.0;  bg_g = 0.2;  bg_b = 0.4; // fundo azul
 ## Testando o tema.
 1. Instale o tema no flake.nix do seu sistema  
 
-`flake.nix`
+`/etc/nixos/flake.nix`
 ```nix
 {
   inputs = {
@@ -60,7 +60,7 @@ bg_r = 0.0;  bg_g = 0.2;  bg_b = 0.4; // fundo azul
 
 2. Defina o tema do plymouth na sua configuração  
 
-`configuration.nix`
+`/etc/nixos/configuration.nix`
 ```nix
 { pkgs, inputs, ... }: # Não esqueça de adicionar inputs aos argumentos no cabeçalho do arquivo
 
@@ -97,7 +97,7 @@ $ git push
 ## Instalando no sistema.
 Basta ir no arquivo flake.nix e substituir o url do input custom-plymouth-theme com o do seu fork:  
 
-`flake.nix`
+`/etc/nixos/flake.nix`
 ```nix
 {
   inputs = {
