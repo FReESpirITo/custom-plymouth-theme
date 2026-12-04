@@ -20,9 +20,11 @@ $ rm src/custom/*.png
 $ nix-shell -p ffmpeg --run "ffmpeg -i original.gif -fps_mode passthrough src/custom/%d.png"
 ```
 
-3. Mude o nome do tema no arquivo package.nix
+3. Mude o nome do tema no arquivo package.nix  
+
 `package.nix`
 ```nix
+...
   dontBuild = true;
 
   installPhase = let
@@ -31,8 +33,9 @@ $ nix-shell -p ffmpeg --run "ffmpeg -i original.gif -fps_mode passthrough src/cu
 ...
 ```
 
-4. OPCIONAL: Caso necessário, edite o arquivo de script
+4. OPCIONAL: Caso necessário, edite o arquivo de script  
 
+`src/custom/custom.script`
 ```javascript
 fps           = 12;           // velocidade da animação (1 a 50)
 mode          = "contain";    // "contain" | "cover" | "center"
@@ -92,7 +95,9 @@ $ git push
 ```
 
 ## Instalando no sistema.
-Basta ir no arquivo flake.nix e substituir o url do input custom-plymouth-theme com o do seu fork:
+Basta ir no arquivo flake.nix e substituir o url do input custom-plymouth-theme com o do seu fork:  
+
+`flake.nix`
 ```nix
 {
   inputs = {
