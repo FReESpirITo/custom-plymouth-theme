@@ -108,3 +108,17 @@ Basta ir no arquivo flake.nix e substituir o url do input custom-plymouth-theme 
   };
 }
 ```
+
+Mantenha a configuração do plymouth como no teste.
+`/etc/nixos/configuration.nix`
+```nix
+{ pkgs, inputs, ... }:
+
+{
+  boot.plymouth = {
+    enable = true;
+    theme = "custom"; # Mude para o nome que você colocou anteriormente.
+    themePackages = [ inputs.custom-plymouth-theme.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+  };
+}
+```
