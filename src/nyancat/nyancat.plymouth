@@ -1,8 +1,0 @@
-[Plymouth Theme]
-Name=Nyan Cat
-Description=Nyan Cat animado
-ModuleName=script
-
-[script]
-ImageDir=@out@/share/plymouth/themes/nyancat
-ScriptFile=@out@/share/plymouth/themes/nyancat/nyancat.script

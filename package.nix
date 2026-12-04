@@ -1,17 +1,24 @@
 { stdenvNoCC }:
 stdenvNoCC.mkDerivation {
-  pname = "plymouth-theme-nyancat";
+  pname = "custom-plymouth-theme";
   version = "0.1.0";
   src = ./src;
 
   dontBuild = true;
 
-  installPhase = ''
+  installPhase = let
+    nome-do-tema = "custom";
+  in ''
     runHook preInstall
-    themeDir=$out/share/plymouth/themes/nyancat
-    mkdir -p $themeDir
-    cp nyancat/*.png nyancat/nyancat.plymouth nyancat/nyancat.script $themeDir/
-    substituteInPlace $themeDir/nyancat.plymouth --replace-fail '@out@' "$out"
+    themes=$out/share/plymouth/themes
+    themeName=${nome-do-tema}
+    themeFolder=$themes/$themeName
+    mkdir -p $themes
+    cp -r custom $themeFolder
+    mv $themeFolder/custom.plymouth $themeFolder/$themeName.plymouth || true
+    substituteInPlace $themeFolder/$themeName.plymouth \
+      --replace-fail '@theme-folder@' "$themeFolder" \
+      --replace-fail '@theme-name@' "$themeName"
     runHook postInstall
   '';
 }

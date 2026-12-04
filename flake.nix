@@ -1,5 +1,5 @@
 {
-  description = "nyancat NixOS Plymouth Theme";
+  description = "nyancat Plymouth Theme";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs";
@@ -14,7 +14,7 @@
     in {
       packages = {
         default = pkgs.callPackage ./package.nix {};
-        nyancat-plymouth = pkgs.callPackage ./package.nix {};
+        custom-plymouth-theme = pkgs.callPackage ./package.nix {};
       };
     });
 }

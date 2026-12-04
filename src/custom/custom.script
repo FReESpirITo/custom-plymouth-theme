@@ -1,0 +1,95 @@
+# ===== Configuração (único trecho que o aluno edita) =====
+fps           = 12;           # velocidade da animação (1 a 50)
+mode          = "contain";    # "contain" | "cover" | "center"
+size_fraction = 0.5;          # só vale para mode = "center"
+bg_r = 0.0;  bg_g = 0.2;  bg_b = 0.4;
+max_frames    = 1000;         # limite de segurança na busca de frames
+# =========================================================
+
+Window.SetBackgroundTopColor(bg_r, bg_g, bg_b);
+Window.SetBackgroundBottomColor(bg_r, bg_g, bg_b);
+
+sw = Window.GetWidth();
+sh = Window.GetHeight();
+
+frame_count = 0;
+first = Image("1.png");
+
+if (first != NULL) {
+    fw = first.GetWidth();
+    fh = first.GetHeight();
+
+    if (mode == "cover")
+        scale = Math.Max(sw / fw, sh / fh);
+    else if (mode == "contain")
+        scale = Math.Min(sw / fw, sh / fh);
+    else
+        scale = Math.Max(1, Math.Int(Math.Min(sw * size_fraction / fw,
+                                              sh * size_fraction / fh)));
+
+    scaled_w = Math.Int(fw * scale);
+    scaled_h = Math.Int(fh * scale);
+
+    # Carrega 1.png, 2.png, ... até não existir mais
+    for (n = 1; n <= max_frames; n++) {
+        img = Image(n + ".png");
+        if (img == NULL) break;
+        if (scale == 1)
+            frames[n] = img;
+        else
+            frames[n] = img.Scale(scaled_w, scaled_h);
+        frame_count = n;
+    }
+
+    anim = Sprite(frames[1]);
+    anim.SetX(Window.GetX() + (sw - scaled_w) / 2);
+    anim.SetY(Window.GetY() + (sh - scaled_h) / 2);
+    anim.SetZ(1);
+}
+
+global.cur = 1;
+global.acc = 0;
+
+fun refresh_callback() {
+    if (frame_count < 2) return;
+    # refresh roda a ~50Hz; o acumulador dá um fps preciso mesmo não sendo divisor de 50
+    global.acc = global.acc + Math.Min(fps, 50);
+    if (global.acc >= 50) {
+        global.acc = global.acc - 50;
+        global.cur = global.cur % frame_count + 1;
+        anim.SetImage(frames[global.cur]);
+    }
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# --- Prompt de senha (LUKS) ---
+prompt_sprite  = Sprite();
+bullets_sprite = Sprite();
+
+fun display_password_callback(prompt, bullets) {
+    p = Image.Text(prompt, 1, 1, 1);
+    prompt_sprite.SetImage(p);
+    prompt_sprite.SetPosition(Window.GetX() + (sw - p.GetWidth()) / 2,
+                              Window.GetY() + sh * 0.85, 10);
+    prompt_sprite.SetOpacity(1);
+
+    if (bullets > 0) {
+        stars = "";
+        for (j = 0; j < bullets; j++) stars = stars + "*";
+        b = Image.Text(stars, 1, 1, 1);
+        bullets_sprite.SetImage(b);
+        bullets_sprite.SetPosition(Window.GetX() + (sw - b.GetWidth()) / 2,
+                                   Window.GetY() + sh * 0.85 + 30, 10);
+        bullets_sprite.SetOpacity(1);
+    } else {
+        bullets_sprite.SetOpacity(0);
+    }
+}
+
+fun display_normal_callback() {
+    prompt_sprite.SetOpacity(0);
+    bullets_sprite.SetOpacity(0);
+}
+
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+Plymouth.SetDisplayNormalFunction(display_normal_callback);

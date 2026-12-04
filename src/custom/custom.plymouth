@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=@theme-name@
+Description=Tema custom do plymouth
+ModuleName=script
+
+[script]
+ImageDir=@theme-folder@
+ScriptFile=@theme-folder@/custom.script
