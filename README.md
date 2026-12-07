@@ -70,17 +70,23 @@ Depois adicione o módulo em outputs:
   outputs = inputs@{ self, nixpkgs, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       modules = [
+        
         # Adicione o módulo e a configuração do plymouth na seção 'modules'.
         inputs.custom-plymouth-theme.nixosModules.default
         
-        ({ pkgs, ... }: {
-          boot.plymouth = {
-            enable = true;
-            theme = "nyancat"; # !! Mude para o nome que você colocou anteriormente. !!
-            themePackages = with pkgs; [ nyancat-plymouth-theme ];
-          };
-        })
       ];
+    };
+  };
+```
+
+Mude o tema do plymouth na configuration.nix:  
+`/etc/nixos/configuration.nix`
+```nix
+  boot = {
+    plymouth = {
+      enable = true;
+      theme = "nyancat"; # !! Mude para o nome que você colocou anteriormente. !!
+      themePackages = with pkgs; [ nyancat-plymouth-theme ];
     };
   };
 ```
@@ -126,20 +132,24 @@ Basta ir no arquivo flake.nix e substituir o url do input custom-plymouth-theme 
 
 Mantenha a configuração do plymouth como no teste.  
 
-`/etc/nixos/configuration.nix`
+`/etc/nixos/flake.nix`
 ```nix
   outputs = inputs@{ self, nixpkgs, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       modules = [
         inputs.custom-plymouth-theme.nixosModules.default
-        ({ pkgs, ... }: {
-          boot.plymouth = {
-            enable = true;
-            theme = "nyancat";
-            themePackages = with pkgs; [ nyancat-plymouth-theme ];
-          };
-        })
       ];
+    };
+  };
+```
+
+`/etc/nixos/configuration.nix`
+```nix
+  boot = {
+    plymouth = {
+      enable = true;
+      theme = "nyancat";
+      themePackages = with pkgs; [ nyancat-plymouth-theme ];
     };
   };
 ```
