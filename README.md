@@ -1,4 +1,4 @@
-# NixOS Custom Plymouth Theme
+# NixOS Custom Plymouth Themes
 Um flake para o NixOS que facilita criar temas animados para o plymouth.  
 
 # Tutorial
