@@ -87,7 +87,7 @@ $ nix flake update custom-plymouth-theme
 ```
 
 ## Enviando ao GitHub.
-1. Envie suas alterações do fork ao repositório remoto. Pode fazer por comandos, ou só arrastar os arquivos para upload no próprio site do GitHub.
+Envie suas alterações do fork ao repositório remoto. Pode fazer por comandos, ou só arrastar os arquivos para upload no próprio site do GitHub.
 ```console
 $ cd ~/custom-plymouth-theme
 $ git commit -am "Meu tema"
