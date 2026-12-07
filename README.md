@@ -130,7 +130,7 @@ Basta ir no arquivo flake.nix e substituir o url do input custom-plymouth-theme 
   };
 ```
 
-Mantenha a configuração do plymouth como no teste.  
+Mantenha as outras configurações como estavam no teste.  
 
 `/etc/nixos/flake.nix`
 ```nix
@@ -152,4 +152,10 @@ Mantenha a configuração do plymouth como no teste.
       themePackages = with pkgs; [ nyancat-plymouth-theme ];
     };
   };
+```
+
+Por fim, faça o rebuild switch:  
+
+```console
+$ sudo nixos-rebuild switch
 ```
