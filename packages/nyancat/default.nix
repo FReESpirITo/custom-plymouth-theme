@@ -4,7 +4,7 @@ let
   themeName = "nyancat"; # Mude o nome do tema aqui.
 in
 stdenvNoCC.mkDerivation {
-  pname = "${themeName}-plymouth-theme";
+  pname = themeName;
   version = "0.1.0";
   src = ./theme;
 

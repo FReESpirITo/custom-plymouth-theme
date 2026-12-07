@@ -16,7 +16,7 @@
 
       themesFor = pkgs: lib.mapAttrs'
         (name: _: lib.nameValuePair
-          "${name}-plymouth-theme"
+          name
           (pkgs.callPackage (./packages + "/${name}") { }))
         themeDirs;
     in

@@ -86,7 +86,7 @@ Mude o tema do plymouth na configuration.nix:
     plymouth = {
       enable = true;
       theme = "nyancat"; # !! Mude para o nome que você colocou anteriormente. !!
-      themePackages = with pkgs; [ nyancat-plymouth-theme ];
+      themePackages = with pkgs; [ nyancat ];
     };
   };
 ```
@@ -149,7 +149,7 @@ Mantenha as outras configurações como estavam no teste.
     plymouth = {
       enable = true;
       theme = "nyancat";
-      themePackages = with pkgs; [ nyancat-plymouth-theme ];
+      themePackages = with pkgs; [ nyancat ];
     };
   };
 ```
