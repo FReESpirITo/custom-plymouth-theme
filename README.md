@@ -15,7 +15,7 @@ $ cd custom-plymouth-theme
 2. Crie um pacote para seu tema na pasta packages, usando o pacote existente do nyancat como base.
 
 ```console
-$ cp packages/nyancat packages/MEUTEMA
+$ cp -r packages/nyancat packages/MEUTEMA
 ```
 
 3. Cole seu GIF na pasta do tema e, em seguida, converta-o em imagens PNG.  
@@ -91,12 +91,20 @@ Mude o tema do plymouth na configuration.nix:
   };
 ```
 
-3. Faça o rebuild e teste com os seguintes comandos
+2. Faça o rebuild e teste com os seguintes comandos
 
 ```console
 $ sudo nixos-rebuild test
-$ sudo plymouthd --tty=/dev/tty3 && sudo plymouth --show-splash; sleep 5 && sudo plymouth quit
+$ nix run ~/custom-plymouth-theme#test
 ```
+
+Rode o teste em um terminal dentro do ambiente gráfico, **sem** `sudo` (a senha é pedida pelo próprio comando). O tema aparece em uma janela por 5 segundos. Para mudar a duração:
+
+```
+$ nix run ~/custom-plymouth-theme#test -- 15
+```
+
+O comando testa o tema ativo no sistema, por isso faça o rebuild antes. Ele permite temporariamente que o `root` abra janelas na sua sessão (`xhost +si:localuser:root`), o que é necessário no COSMIC, e remove essa permissão ao terminar.
 
 Caso seja feita alguma alteração no `/home/tux/custom-plymouth-theme`, é necessário atualizar o flake.lock do sistema e dar rebuild:
 
